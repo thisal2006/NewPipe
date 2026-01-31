@@ -25,7 +25,10 @@ java {
 
 kotlin {
     compilerOptions {
-        // TODO: Drop annotation default target when it is stable
+        // TODO: Remove this experimental flag once Kotlin makes param-property the default annotation target
+        //       (currently opt-in in Kotlin 2.2/2.3; track KT-73255 and KEEP-402 for stabilization)
+        //       https://youtrack.jetbrains.com/issue/KT-73255
+        //       https://github.com/Kotlin/KEEP/blob/master/proposals/annotation-target-in-properties.md
         freeCompilerArgs.addAll(
             "-Xannotation-default-target=param-property"
         )
@@ -78,7 +81,9 @@ android {
             }
             isMinifyEnabled = true
             isShrinkResources = false // disabled to fix F-Droid"s reproducible build
-            proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro")
         }
     }
 
